@@ -29,3 +29,6 @@ outputs/feedback.csv
 .idea/
 .DS_Store
 Thumbs.db
+
+# Large raw dataset
+data/raw/MetObjects.csv
