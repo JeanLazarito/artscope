@@ -57,6 +57,27 @@ pytest --browser firefox
 pytest --no-app-server            # use a server you started yourself
 ```
 
+### Mood Discovery stress run
+
+Case `TC-STRESS-001` opens independent Chrome sessions, selects Calm, and discovers art at the same time. It runs 1, 5, then 10 sessions by default. A run passes when every session shows “Your Art Discovery” within 30 seconds, no session reports an error alert, and the successful sessions' p95 completion time is at most 10 seconds. The command exits nonzero if any user-count run fails.
+
+Start ArtScope once in another terminal, then run the stress script from this folder:
+
+```powershell
+cd ..\artscope
+streamlit run app.py --server.headless true
+```
+
+```powershell
+cd ..\artscope_selenium
+python stress_mood.py
+# Optional: run a smaller/targeted load or use another server URL
+python stress_mood.py --users 1 5
+$env:ARTSCOPE_URL = "http://localhost:8501"
+```
+
+Each session creates and closes its own headless Chrome browser. The test does not use the Calm Gallery feedback controls. Record the computer's CPU, memory, and operating system alongside the printed results; browser load depends on the machine, and 10 simultaneous browsers can use substantial memory. Check `reports/streamlit.log` for server errors if that log is available in your setup.
+
 Two tests run in parallel by default (`-n 2`). A test that fails with a timeout, stale element or intercepted click is rerun once. Assertion failures are not rerun.
 
 The browser runs headless on every run because `pytest.ini` includes `--headless` in its default options. To watch it, remove `--headless` from `addopts` in `pytest.ini`, or override one run with `pytest -o addopts=""` and add back the options you need.
