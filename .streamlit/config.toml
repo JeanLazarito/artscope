@@ -1,0 +1,7 @@
+# Accent colour for sliders, toggles and selected filter controls (ArtScope palette).
+[theme]
+primaryColor = "#A43108"
+
+# Serve files in static/ (the logo and the Averia Serif Libre fonts) at /app/static/.
+[server]
+enableStaticServing = true

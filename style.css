@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Averia Serif Libre (headings). Files live in static/ and are served at /app/static/ (enableStaticServing). */
+@font-face { font-family: 'Averia Serif Libre'; font-style: normal; font-weight: 300; font-display: swap; src: url('/app/static/AveriaSerifLibre-Light.ttf') format('truetype'); }
+@font-face { font-family: 'Averia Serif Libre'; font-style: normal; font-weight: 400; font-display: swap; src: url('/app/static/AveriaSerifLibre-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Averia Serif Libre'; font-style: normal; font-weight: 700; font-display: swap; src: url('/app/static/AveriaSerifLibre-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Averia Serif Libre'; font-style: italic; font-weight: 300; font-display: swap; src: url('/app/static/AveriaSerifLibre-LightItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Averia Serif Libre'; font-style: italic; font-weight: 400; font-display: swap; src: url('/app/static/AveriaSerifLibre-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Averia Serif Libre'; font-style: italic; font-weight: 700; font-display: swap; src: url('/app/static/AveriaSerifLibre-BoldItalic.ttf') format('truetype'); }
+
+/* Shared palette and font, used by the Home page strip and the Mood cards. */
+:root {
+  --as-pink: #E94F8F; --as-peach: #F5C98F; --as-cream: #FFF7EE; --as-plum: #4A1233; --as-shadow: #C94B80;
+  --as-body: 'Poppins', 'Nunito', system-ui, sans-serif;
+  --as-heading: 'Averia Serif Libre', Georgia, serif;
+}
+[class^="as-"], [class*=" as-"] { font-family: var(--as-body); }
+
+/* ---------- photo strip (Home page) ---------- */
+.as-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+.as-frame { display: block; text-decoration: none; color: inherit; border-radius: 18px; transition: transform .15s ease; }
+.as-frame:hover { transform: translateY(-5px); }
+.as-frame img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; }
+
+@media (max-width: 900px) { .as-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .as-frame { transition: none; } }
+
+/* ---------- Mood cards ---------- */
+/* Mood icon: inline SVG from icons/. It takes the card title's colour (currentColor), overriding the file's own colour attribute. */
+.mood-title { line-height: 1.25; }
+.mood-title .mood-icon { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .15em; vertical-align: -0.15em; }
+.mood-title .mood-icon svg { display: block; width: 100%; height: 100%; color: inherit; }
+
+/* Small mood icon in text (Artwork DNA page): normal text colour, sized to the line. */
+.mood-inline { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: .35em; }
+.mood-inline svg { display: block; width: 100%; height: 100%; color: inherit; }
+
+/* ---------- sidebar width ---------- */
+/* Open sidebar: 200px. Collapsed sidebar: width 0, so the page content fills the full width. */
+:root { --as-sidebar-width: 200px; }
+section[data-testid="stSidebar"][aria-expanded="true"] {
+  width: var(--as-sidebar-width) !important;
+  min-width: var(--as-sidebar-width) !important;
+  max-width: var(--as-sidebar-width) !important;
+}
+section[data-testid="stSidebar"][aria-expanded="true"] > div:first-child { width: var(--as-sidebar-width) !important; }
+section[data-testid="stSidebar"][aria-expanded="false"] {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ---------- Similar Artworks: uniform cards ---------- */
+/* Cards hug their contents (no fixed height). The image keeps a fixed frame so artworks with different
+   proportions still look alike. The title reserves two lines so buttons line up across a row. Long text is clamped. */
+[class*="st-key-similar_card_"] [data-testid="stImage"] img { width: 100%; height: 250px; object-fit: contain; background: var(--as-cream); border-radius: 10px; }
+[class*="st-key-similar_card_"] [data-testid="stMarkdownContainer"] p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: .25rem; min-height: 3.2em; }
+[class*="st-key-similar_card_"] [data-testid="stCaptionContainer"] p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Filter palette (sidebar multiselect tags) ---------- */
+/* Dark tags get cream text; light tags get dark brown text. Tags cycle through the palette in order. */
+:root {
+  --as-olive: #5C5011; --as-ochre: #8A7424; --as-rust: #A43108; --as-orange: #CF6811;
+  --as-espresso: #421A05; --as-gold: #D59F3F; --as-straw: #EBD48F;
+}
+section[data-testid="stSidebar"] [data-tag] { color: #FFF7EE !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+1) { background: var(--as-olive) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+2) { background: var(--as-ochre) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+3) { background: var(--as-rust) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+4) { background: var(--as-orange) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+5) { background: var(--as-espresso) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+6) { background: var(--as-gold) !important; color: var(--as-espresso) !important; }
+section[data-testid="stSidebar"] [data-tag]:nth-child(7n+7) { background: var(--as-straw) !important; color: var(--as-espresso) !important; }
+
+/* ---------- Sidebar controls: slider thumbs, toggle, primary button ---------- */
+/* These apply whether or not the Streamlit theme is loaded. */
+section[data-testid="stSidebar"] [data-testid="stSlider"] [data-rac][style*="translate"] { background: var(--as-rust) !important; }
+section[data-testid="stSidebar"] [data-testid="stCheckbox"] label:has(input:checked) > div:nth-child(2) { background: var(--as-ochre) !important; }
+section[data-testid="stSidebar"] button[kind="primary"] { background: var(--as-rust) !important; border-color: var(--as-rust) !important; color: #FFF7EE !important; }
+section[data-testid="stSidebar"] button[kind="primary"]:hover { background: var(--as-orange) !important; border-color: var(--as-orange) !important; }
+section[data-testid="stSidebar"] [data-testid="stThumbValue"] { color: var(--as-rust) !important; }
+
+/* ---------- Typography: Averia headings, Poppins text ---------- */
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 { font-family: var(--as-heading) !important; }
+.stApp, [data-testid="stSidebar"], .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea,
+.stApp button, .stApp a, .stApp td, .stApp th, .stApp small, .stApp [data-baseweb],
+.stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stWidgetLabel"], .stApp [data-testid="stMetricLabel"], .stApp [data-testid="stMetricValue"],
+.stApp [data-testid="stSidebarNavLink"] span:not([data-testid="stIconEmoji"]) {
+  font-family: var(--as-body) !important;
+}
+/* Icon glyphs keep their own icon font. */
+.stApp [data-testid="stIconMaterial"], .stApp .material-symbols-rounded { font-family: 'Material Symbols Rounded' !important; }
+
+/* ---------- Buttons: ArtScope palette ---------- */
+/* Main area. Primary = rust, secondary and link buttons = olive. Mood cards override these below. */
+.stApp [data-testid="stBaseButton-primary"] { background: var(--as-rust) !important; border-color: var(--as-rust) !important; color: #FFF7EE !important; }
+.stApp [data-testid="stBaseButton-primary"]:hover { background: var(--as-orange) !important; border-color: var(--as-orange) !important; }
+.stApp [data-testid="stBaseButton-secondary"] { background: var(--as-olive) !important; border-color: var(--as-olive) !important; color: #FFF7EE !important; }
+.stApp [data-testid="stBaseButton-secondary"]:hover { background: var(--as-ochre) !important; border-color: var(--as-ochre) !important; }
+.stApp [data-testid^="stBaseLinkButton-"] { background: var(--as-olive) !important; border-color: var(--as-olive) !important; color: #FFF7EE !important; }
+.stApp [data-testid^="stBaseLinkButton-"]:hover { background: var(--as-ochre) !important; border-color: var(--as-ochre) !important; }
+.stApp [data-testid^="stBaseButton-"] *, .stApp [data-testid^="stBaseLinkButton-"] * { color: inherit !important; }
+.stApp [data-testid^="stBaseButton-"]:disabled { opacity: .45 !important; }
+.stApp [data-testid^="stBaseButton-"], .stApp [data-testid^="stBaseLinkButton-"] { transition: background .15s ease, filter .15s ease; }
+@media (prefers-reduced-motion: reduce) { .stApp [data-testid^="stBaseButton-"], .stApp [data-testid^="stBaseLinkButton-"] { transition: none; } }

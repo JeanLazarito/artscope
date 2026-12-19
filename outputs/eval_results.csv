@@ -1,0 +1,4 @@
+method,artist,century,culture
+baseline: random,0.004,0.219,0.138
+baseline: same department,0.009,0.237,0.361
+model (TF-IDF),0.213,0.482,0.665
