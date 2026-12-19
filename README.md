@@ -19,17 +19,17 @@ requirements.txt        Python dependencies
 
 ## Test coverage by module
 
-| Module | Area | Cases |
-| --- | --- | ---: |
-| `test_navigation.py` | Sidebar, page routing, direct URLs | 7 |
-| `test_home.py` | Home headings, archive count, featured strip | 3 |
-| `test_similar.py` | Similar Artworks, match scores, search, Surprise me | 7 |
-| `test_mood.py` | Mood cards, discovery, reasons, sorting, view state | 20 |
-| `test_calm_gallery.py` | Gallery navigation, similarity hidden, details, disclaimer | 9 |
-| `test_feedback.py` | Feedback question, save rules, CSV output | 5 |
-| `test_dna.py` | Artwork characteristics, search, neighbours | 5 |
-| `test_insights.py` | Metrics, mood coverage, evaluation and feedback sections | 4 |
-| `test_app.py` | Engine tests with Streamlit's AppTest, no browser | 29 |
+| Module                 | Area                                                       | Cases |
+|------------------------|------------------------------------------------------------|------:|
+| `test_navigation.py`   | Sidebar, page routing, direct URLs                         |     7 |
+| `test_home.py`         | Home headings, archive count, featured strip               |     3 |
+| `test_similar.py`      | Similar Artworks, match scores, search, Surprise me        |     7 |
+| `test_mood.py`         | Mood cards, discovery, reasons, sorting, view state        |    20 |
+| `test_calm_gallery.py` | Gallery navigation, similarity hidden, details, disclaimer |     9 |
+| `test_feedback.py`     | Feedback question, save rules, CSV output                  |     5 |
+| `test_dna.py`          | Artwork characteristics, search, neighbours                |     5 |
+| `test_insights.py`     | Metrics, mood coverage, evaluation and feedback sections   |     4 |
+| `test_app.py`          | Engine tests with Streamlit's AppTest, no browser          |    29 |
 
 ## Setup
 
@@ -63,11 +63,11 @@ The browser runs headless on every run because `pytest.ini` includes `--headless
 
 Environment variables:
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `ARTSCOPE_DIR` | `../artscope` | Folder containing ArtScope's `app.py` |
-| `ARTSCOPE_PORT` | `8501` | Port used when the tests start the server |
-| `ARTSCOPE_URL` | `http://localhost:8501` | Address the tests open |
+| Variable        | Default                 | Purpose                                   |
+|-----------------|-------------------------|-------------------------------------------|
+| `ARTSCOPE_DIR`  | `../artscope`           | Folder containing ArtScope's `app.py`     |
+| `ARTSCOPE_PORT` | `8501`                  | Port used when the tests start the server |
+| `ARTSCOPE_URL`  | `http://localhost:8501` | Address the tests open                    |
 
 ## Design notes
 
@@ -76,7 +76,7 @@ Environment variables:
 - **Feedback writes to disk.** The `feedback_file` fixture backs up `outputs/feedback.csv` and restores it after each test, so the suite leaves the data as it found it. The `feedback` tests share that file, so they are grouped with `xdist_group` and run on one worker, even with `-n`.
 - **Dataframe text.** Streamlit draws `st.dataframe` cells outside the page text, so Selenium cannot read the mood names in Mood coverage. `test_TC_INS_002` checks the section and table. `tests/test_app.py` checks every mood's coverage without a browser.
 - **Timeouts.** Waits are set in `settings/config.py` (`WAIT_TIMEOUT` 30 seconds, `RERUN_TIMEOUT` 60). Slower machines can need longer waits, so raise these before changing the tests.
-- **Data-independent checks.** Tests don't depend on particular artworks. They check structure (five moods, eight matches by default, one artwork in the gallery), properties (scores in range and sorted, reasons mention the mood), and behaviour (Next moves forward, saved feedback is written).
+- **Data-independent checks.** Tests don't depend on particular artworks. They check structure (five moods, eight matches by default, one artwork in the gallery), properties (scores in range and sorted, reasons mention the mood), and behavior (Next moves forward, saved feedback is written).
 - **Disclaimer.** A test confirms the Calm Gallery disclaimer appears, so it can't be removed by accident.
 
 ## Selectors
@@ -91,15 +91,15 @@ Each run writes a timestamped HTML report to `reports/` with embedded failure sc
 
 A snapshot of one run, not current status. Windows 11, Python 3.15.2, Chrome, `-n 2`. The run took 4 minutes 17 seconds. Its report is `reports/all_2026-12-19_22-09-19.html` on the machine that ran it.
 
-| Outcome | Count |
-| --- | ---: |
-| Passed | 88 |
-| Failed | 0 |
-| Expected failures (XFAIL) | 0 |
-| Unexpected passes (XPASS) | 0 |
-| Skipped or errors | 1 skipped, 0 errors |
-| Reruns | 0 |
-| Total cases | 89 |
+| Outcome                   |               Count |
+|---------------------------|--------------------:|
+| Passed                    |                  88 |
+| Failed                    |                   0 |
+| Expected failures (XFAIL) |                   0 |
+| Unexpected passes (XPASS) |                   0 |
+| Skipped or errors         | 1 skipped, 0 errors |
+| Reruns                    |                   0 |
+| Total cases               |                  89 |
 
 Pass rate: 98.9 percent (88 of 89). Skipped cases are counted as not passed.
 
