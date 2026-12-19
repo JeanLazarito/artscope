@@ -20,7 +20,7 @@ tests them with people (see below).
 6. `python evaluate.py`        # similarity results vs random and same-department baselines
 7. `python evaluate.py --mood-sheet`   # blind rating sheet for Mood Discovery
 8. `streamlit run app.py`
-9. `python -m pytest tests -q`        # test suite (optional, no browser needed)
+9. `python -m pytest tests -q`        # engine test suite (optional, no browser needed)
 
 **Current status:** the v11 configuration includes Asian Art, but the image file has not been fetched for its candidates yet, so a build made now contains only European Paintings and Drawings and Prints (5,758 records). Run step 4 for the Asian Art candidates, then steps 3 to 5 again.
 
@@ -37,7 +37,9 @@ Re-run steps 3 to 5 whenever `config.py` changes. Step 4 only fetches images tha
 
 ## Tests
 
-`tests/test_app.py` is a pytest suite (29 tests) that uses Streamlit's AppTest harness. It covers the mood definitions, whole-tag matching, the recommender, the feedback rules, every page, and the mood and Calm Gallery flows. Feedback writes go to a temporary file, so `outputs/feedback.csv` is not changed by a test run.
+`tests/test_app.py` is the engine test suite (29 tests) and uses Streamlit's AppTest harness. It covers the mood definitions, whole-tag matching, the recommender, the feedback rules, every page, and the mood and Calm Gallery flows. Feedback writes go to a temporary file, so `outputs/feedback.csv` is not changed by a test run.
+
+The browser tests (89 cases in the latest run, including the 29 engine tests) and the concurrent-session stress test are in the separate `artscope_selenium` project. See its README for setup and commands. Stress test results are in QA_Stress_Test_Report.docx.
 
 ## Evaluation
 
